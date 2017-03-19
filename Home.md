@@ -8,7 +8,7 @@ Kdev is a python based kernel build script. You can use this script to build ker
 -------------------
 git clone https://github.com/knsathya/kdev.git kdev  
 cd kdev  
-git clone https://github.com/knsathya/rootfs.git
+git clone https://github.com/knsathya/rootfs.git  
 ln -s <path to your kernel> kernel
 
 # How to use this script
