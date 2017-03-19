@@ -8,9 +8,9 @@ Kdev is a python based kernel build script. You can use this script to build ker
 
 ***
 
-## Required python libs
+### Required python libs
 pip install nltk  
-## Get the kdev and rootfs git repos  
+### Get the kdev and rootfs git repos  
 git clone https://github.com/knsathya/kdev.git kdev  
 cd kdev  
 git clone https://github.com/knsathya/rootfs.git  
