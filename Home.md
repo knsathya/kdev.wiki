@@ -77,3 +77,11 @@ Each target recipe should contain following files. If one of this file is missin
 > cmdline - kernel command line parameters  
 > kernel.config - Target kernel config
 
+Following is the board.cfg format.  
+
+    [BUILD_OPTIONS]
+    ARCH = x86_64 /* arch name */
+    SOC = bxt /* SOC name */
+    BOARD = joule /* board name */
+    VERSION = pr0 /* version number */
+
