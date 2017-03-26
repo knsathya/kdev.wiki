@@ -1,24 +1,23 @@
 Welcome to the kdev wiki!
 
-# Introduction
----------------
+## Introduction
+
 Kdev is a python based kernel build script. You can use this script to build kernel and rootfs image for a supported target platform. It also has support for creating kernel image in both efi and bootimage format.
 
-# Enviroment setup
+## Enviroment setup
 
-***
+#### Get kdev repo
+> git clone https://github.com/knsathya/kdev.git  
+> cd kdev  
+> git clone https://github.com/knsathya/rootfs.git  
+> ln -s [path to your kernel] kernel  
 
-### Required python libs
-pip install nltk  
-### Get the kdev and rootfs git repos  
-git clone https://github.com/knsathya/kdev.git kdev  
-cd kdev  
-git clone https://github.com/knsathya/rootfs.git  
-ln -s [path to your kernel] kernel
+#### Library requirements
+> python > 2.7
+> pip install -r scripts/requirements.txt  
 
-# How to use this script
+## Usage manual
 
-***
-
-You can run this script by executing python build.py
+First set the environment by sourcing scripts/setenv.sh  
+> source scripts/setenv.sh
 
