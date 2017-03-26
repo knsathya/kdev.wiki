@@ -21,3 +21,17 @@ Kdev is a python based kernel build script. You can use this script to build ker
 First set the environment by sourcing scripts/setenv.sh  
 > source scripts/setenv.sh
 
+#### How to add new recipe
+
+To create a new target recipe, create a separate target folder under "target-recipes" in the following format.
+
+> mkdir target-recipes/\<soc\>/\<board\>
+
+Each target recipe should contain following files. If one of this file is missing, then it will not be considered as a valid target.
+  
+> board.cfg - config file to specify board params  
+> cmdline - kernel command line parameters  
+> kernel.config - Target kernel config
+
+#### How to build kdev image (rootfs + bzimage)
+
