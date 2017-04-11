@@ -73,9 +73,36 @@ Each target recipe should contain following files. If one of this file is missin
 
 Following is the board.cfg format.  
 
-    [BUILD_OPTIONS]
-    ARCH = x86_64 /* arch name */
-    SOC = bxt /* SOC name */
-    BOARD = joule /* board name */
-    VERSION = pr0 /* version number */
+    [board_options]
+    arch = x86_64
+    soc = bxt 
+    board = joule
+    version = pr0 
+    target_name = ${soc}_${board}_${version}
+
+    [build_options]
+    build_efi = true
+    build_bootimg = true
+    build_yocto = true
+    kernel_config = ./kernel.config
+    kernel_diffconfig =
+    cmdline = ./cmdline
+
+    [rootfs_options]
+    use_initramfs = false
+    rootfs_name = "busybox"
+    gen_cpioimage = true
+    gen_hdimage = true
+
+    [bootimg_options]
+    base = 0x10000000
+    kernel_offset = 0x00008000
+    ramdisk_offset = 0x01000000
+    second_offset =
+    os_version = "v1.0"
+    os_patch_level = "1" 
+    tags_offset =
+    pagesize = 4096
+    use_id = false
+
 
