@@ -2,7 +2,7 @@ Welcome to the kdev wiki!
 
 ## Introduction
 
-Kdev is a python based kernel build script. You can use this script to build kernel and rootfs image for a supported target platform. It also has support for creating kernel image in both efi and bootimage format.
+Kdev is a python based Linux kernel build script. You can use this script to build kernel and rootfs image for a supported target platform. It also has support for creating kernel image in both efi and bootimage format.
 
 ## Enviroment setup
 
@@ -31,8 +31,7 @@ To get more info on various options of build.py,
 > python build.py -h
 
     usage: build.py [-h] [-k KERNEL_DIR] [-r ROOTFS_DIR] [-o OUT_DIR]
-                    [-t RECIPE_DIR] [--build-efi] [--build-android]
-                    [--pk8 pk8-cert] [--x509 x509-cert] [--log] [-v]
+                    [-t RECIPE_DIR] [--build-efi] [--log] [-v]
 
     kdev build app
 
@@ -50,13 +49,8 @@ To get more info on various options of build.py,
       --log                 logs to file
       -v, --version         show program's version number and exit
 
-    build-android:
-      --build-android       Build android image
-      --pk8 pk8-cert        pk8 certificate
-      --x509 x509-cert      x509 certificate
-
 After successfully running this script, it will generate the kdev images in the "out" folder. For example, for bxt_joule_pr0, you can find images under,    
-> out/bxt_joule_pr0/  
+> out/bxt_joule_pr0/images  
 
 Following are list of available images.  
 * bzImage.efi     - kernel image with EFI stub.    
