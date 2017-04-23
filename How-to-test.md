@@ -8,10 +8,10 @@ First setup the environment by following the kdev setup instructions detailed in
 
 Once the build is successful, you can test the kernel in Qemu using following command.
 
-if the kernel is built with only initramfs,  
+if the kernel is built with only *initramfs*,  
 
 `qemu-system-x86_64 -enable-kvm -m 128M -kernel out/qemu_x86_64/images/bzImage.efi -append "console=ttyS0 rdinit=/sbin/init" -serial stdio` 
 
-if the kernel is built with external rootfs,  
+if the kernel is built with *external rootfs*,  
 
 `qemu-system-x86_64 -enable-kvm -m 128M -hda out/qemu_x86_64/images/rootfs.img.ext2 -kernel   out/qemu_x86_64/images/bzImage.efi -append "console=ttyS0 root=/dev/sda init=/sbin/init" -serial stdio`  
