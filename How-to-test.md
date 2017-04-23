@@ -31,13 +31,13 @@ Once the build is successful, you can use following instructions to test the ker
 * Copy out/bxt_joule_pr0/images/bzImage.efi to /mnt/boot/  
 * sudo dd if=out/bxt_joule_pr0/images/rootfs.img.ext2 of=/dev/sdX2 bs=10M  
 * Create startup.nsh script under /mnt/boot and following content.   
-    echo -off
+    `echo -off
     
     echo Welcome to kdev bootable disk
 
     fs0:
 
-    bzImage.efi root=/dev/sda2 rw init=/sbin/init
+    bzImage.efi root=/dev/sda2 rw init=/sbin/init`
 
 * unmount the usb drive(/dev/sdX) from your host.  
 
