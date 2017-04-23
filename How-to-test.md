@@ -1,7 +1,3 @@
-# Introduction
-
-This document provides some guidelines on testing the kernel either in Qemu or in external hardware.
-
 ## How to test the kernel using Qemu
 
 First setup the environment by following the kdev setup instructions detailed in home page.
