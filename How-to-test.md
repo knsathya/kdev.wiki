@@ -29,17 +29,19 @@ Once the build is successful, you can use following instructions to test the ker
 * Take a > 4GB USB drive and connect it to your host. Then format the USB drive(/dev/sdX) using gparted and create boot(fat32) and rootfs(ext4) partition. Also make sure the boot partition is bootable by setting the boot flag.
 * mount the boot partition(/dev/sdX1) to /mnt/boot  
 * Copy out/bxt_joule_pr0/images/bzImage.efi to /mnt/boot/  
-* sudo dd if=out/bxt_joule_pr0/images/rootfs.img.ext2 of=/dev/sdX2 bs=10M  
-* Create startup.nsh script under /mnt/boot and following content.   
-    `echo -off
-    
-    echo Welcome to kdev bootable disk
+* if the external rootfs option is used, copy the rootfs using following command  
+`sudo dd if=out/bxt_joule_pr0/images/rootfs.img.ext2 of=/dev/sdX2 bs=10M  `
+* Create startup.nsh script under /mnt/boot and add following content.   
 
-    fs0:
-
-    bzImage.efi root=/dev/sda2 rw init=/sbin/init`
+    `echo -off`  
+    `echo Welcome to kdev bootable disk`  
+    `fs0:`  
+    `# if external rootfs option is used then use following command.`    
+    `bzImage.efi console=<console-dev> root=/dev/sda2 rw init=/sbin/init`  
+    `# if initramfs option is used then use following command.`  
+    `bzImage.efi rw console=<console-dev> init=/init`  
 
 * unmount the usb drive(/dev/sdX) from your host.  
 
 
-Connect this usb drive to your target and use
+Connect this usb drive to your target and boot from the usb drive.
