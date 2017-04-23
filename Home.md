@@ -8,8 +8,7 @@ Kdev is a python based Linux kernel build script. You can use this script to bui
 
 #### Get kdev repo
 > git clone https://github.com/knsathya/kdev.git  
-> cd kdev  
-> git clone https://github.com/knsathya/rootfs.git  
+> cd kdev   
 > ln -s [path to your kernel] kernel  
 
 #### Library requirements
@@ -21,7 +20,7 @@ Kdev is a python based Linux kernel build script. You can use this script to bui
 First set your environment by sourcing scripts/setenv.sh  
 > source scripts/setenv.sh
 
-You can build kdev image(rootfs + bzImage) by executing the build.py. Before you run this script you should make sure you have valid "kernel" and "rootfs" projects checkedout out in the current directory.
+You can build kdev image(rootfs + bzImage) by executing the build.py. Before you run this script you should make sure you have valid "kernel" project checked out out in the current directory.
 > python build.py
 
 Once you run this script, it will parse the target-recipes folder and will display the list of valid build targets and request user to select the build target. You can also skip this selection by setting the following environment variable.
@@ -31,7 +30,8 @@ To get more info on various options of build.py,
 > python build.py -h
 
     usage: build.py [-h] [-k KERNEL_DIR] [-r ROOTFS_DIR] [-o OUT_DIR]
-                    [-t RECIPE_DIR] [--build-efi] [--log] [-v]
+                    [-t RECIPE_DIR] [--build-efi] [--skip-build-rootfs] [--log]
+                    [-v]
 
     kdev build app
 
@@ -46,18 +46,19 @@ To get more info on various options of build.py,
       -t RECIPE_DIR, --target-recipe RECIPE_DIR
                             target recipe directory
       --build-efi           Build efi image
+      --skip-build-rootfs   skip building rootfs
       --log                 logs to file
       -v, --version         show program's version number and exit
 
 After successfully running this script, it will generate the kdev images in the "out" folder. For example, for bxt_joule_pr0, you can find images under,    
 > out/bxt_joule_pr0/images  
 
-Following are list of available images.  
-* bzImage.efi     - kernel image with EFI stub.    
+Following are the list of out dir content.  
+* images/bzImage.efi     - kernel image with EFI stub.    
 * kernel-obj      - obj directory for kernel.  
 * rootfs          - copy of rootfs.  
-* rootfs.img      - cpio.gz format of rootfs image.  
-* rootfs.img.ext2 - rootfs image in ext2 format.   
+* images/rootfs.img      - cpio.gz format of rootfs image.  
+* images/rootfs.img.ext2 - rootfs image in ext2 format.   
 
 ## How to add a new target recipe
 
@@ -90,7 +91,7 @@ Following is the board.cfg format.
 
     [rootfs_options]
     use_initramfs = false
-    rootfs_name = "busybox"
+    rootfs_name = busybox
     gen_cpioimage = true
     gen_hdimage = true
 
