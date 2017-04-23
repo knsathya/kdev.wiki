@@ -15,7 +15,7 @@ Kdev is a python based Linux kernel build script. You can use this script to bui
 > python > 2.7    
 > pip install -r scripts/requirements.txt  
 
-## Usage manual
+## How to build
 
 First set your environment by sourcing scripts/setenv.sh  
 > source scripts/setenv.sh
