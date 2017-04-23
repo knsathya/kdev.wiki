@@ -26,8 +26,20 @@ First setup the environment by following the kdev setup instructions detailed in
 
 Once the build is successful, you can use following instructions to test the kernel.
 
-* take a > 4GB USB driver and connect it to your host. Then format the USB drive(/dev/sdX) using gparted and create boot(fat32) and rootfs(ext4) partition.  
-* mount the boot partition of usb drive to /mnt/boot  
+* Take a > 4GB USB drive and connect it to your host. Then format the USB drive(/dev/sdX) using gparted and create boot(fat32) and rootfs(ext4) partition. Also make sure the boot partition is bootable by setting the boot flag.
+* mount the boot partition(/dev/sdX1) to /mnt/boot  
 * Copy out/bxt_joule_pr0/images/bzImage.efi to /mnt/boot/  
 * sudo dd if=out/bxt_joule_pr0/images/rootfs.img.ext2 of=/dev/sdX2 bs=10M  
-* unmount the usb drive(/dev/sdX) from your host.
+* Create startup.nsh script under /mnt/boot and following content.   
+    echo -off
+    
+    echo Welcome to kdev bootable disk
+
+    fs0:
+
+    bzImage.efi root=/dev/sda2 rw init=/sbin/init
+
+* unmount the usb drive(/dev/sdX) from your host.  
+
+
+Connect this usb drive to your target and use
