@@ -41,7 +41,5 @@ Once the build is successful, you can use following instructions to test the ker
     `# if initramfs option is used then use following command.`  
     `bzImage.efi rw console=<console-dev> init=/init`  
 
-* unmount the usb drive(/dev/sdX) from your host.  
-
-
-Connect this usb drive to your target and boot from the usb drive.
+* Unmount the usb drive(/dev/sdX) from your host.  
+* Connect this usb drive to your target and boot from the usb drive.
