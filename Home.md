@@ -7,7 +7,7 @@ Kdev is a python based Linux kernel build script. You can use this script to bui
 ## Enviroment setup
 
 #### Get kdev repo
-> git clone https://github.com/knsathya/kdev.git  
+> git clone --recursive https://github.com/knsathya/kdev.git  
 > cd kdev   
 > ln -s [path to your kernel] kernel  
 
