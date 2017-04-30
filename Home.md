@@ -106,4 +106,14 @@ Following is the board.cfg format.
     pagesize = 4096
     use_id = false
 
+## Config parameter info
 
+Following are the main sections of board config file. 
+
+* board_options - It contains options for configuring the board name, soc and arch type
+* build_options - It contains options for building kernel and rootfs. Like, kernel config file, cmdline, rootfs type and build image format types for different OSes.
+* rootfs_options - It contains options to configure rootfs type and image formats.
+
+Along with above sections, we have following optional sections.
+
+* bootimg_options
